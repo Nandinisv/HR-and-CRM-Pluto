@@ -61,33 +61,58 @@ def about(request):
 
 
 def empprojects(request):
+    """
+    Employee dashboard – list active projects
+    (Completed projects are hidden by filtering status='PENDING').
+    """
     try:
         employee = Employee.objects.get(user=request.user)
-        projects = employee.projects.all()
+
+        # Show only active projects
+        projects = (employee.projects
+                    .filter(status="PENDING")
+                    .order_by("end_date"))
+
+        # Notify the superuser that the employee viewed the list
         admin_user = User.objects.filter(is_superuser=True).first()
         if admin_user:
             EmployeeNotification.objects.create(
                 sender=request.user,
                 receiver=admin_user,
-                message=f"{request.user.first_name} viewed their assigned projects."
+                message=f"{request.user.get_full_name() or request.user.username} viewed their assigned projects."
             )
-        return render(request, 'empproject.html', {'projects': projects})
+
+        return render(
+            request,
+            "empproject.html",
+            {
+                "projects": projects,
+                "no_projects": not projects.exists(),   # handy flag for template
+            },
+        )
+
     except Employee.DoesNotExist:
-        return HttpResponse("❌ You are not linked to an employee profile. Please contact the administrator.")
+        return HttpResponse(
+            "❌ You are not linked to an employee profile. "
+            "Please contact the administrator."
+        )
     
 def upload_file(request, project_id):
     project = get_object_or_404(Project, id=project_id)
+
     if request.method == "POST" and request.FILES.get("file"):
-        project.uploaded_file = request.FILES["file"]
-        project.save()
+        # Use the custom helper method to upload file & mark as completed
+        project.mark_complete(request.FILES["file"])
+
+        messages.success(request, "Project marked as completed.")
+    else:
+        messages.error(request, "Please upload a valid file.")
+
     return redirect('empprojects')
+
 
 def attendance(request):
     return render(request,'emp_attendance.html')
-
-
-def salary(request):
-    return render(request,'salary.html')
 
 def emp_todo(request):
     if request.method == 'POST':

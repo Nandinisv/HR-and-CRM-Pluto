@@ -1,8 +1,6 @@
 from django.db import models
 from django.contrib.auth.models import User
 
-
-    
 class Todo(models.Model):
     title = models.CharField(max_length=255)
     completed = models.BooleanField(default=False)
@@ -27,10 +25,10 @@ class Ticket(models.Model):
         ('Solved', 'Solved'),
     ]
 
-    client = models.ForeignKey(User, on_delete=models.CASCADE, related_name='client_tickets')
+    client = models.ForeignKey(User, on_delete=models.CASCADE,related_name='client_tickets')
     subject = models.CharField(max_length=200)
     description = models.TextField()
-    assigned_employee = models.ForeignKey(User, on_delete=models.SET_NULL, null=True, blank=True, related_name='assigned_tickets')
+    assigned_employee = models.ForeignKey(User, on_delete=models.SET_NULL, null=True, blank=True)
     status = models.CharField(max_length=20, choices=STATUS_CHOICES, default='Pending')
     client_notification = models.TextField(blank=True, null=True)
     created_at = models.DateTimeField(auto_now_add=True)
@@ -55,7 +53,7 @@ class Estimate(models.Model):
     rejection_reason = models.TextField(blank=True, null=True)
 
 class Invoice(models.Model):
-    client = models.ForeignKey(User, on_delete=models.CASCADE, related_name='invoices')
+    client = models.ForeignKey(User, on_delete=models.CASCADE)
     title = models.CharField(max_length=255)
     file = models.FileField(upload_to='invoices/')
     uploaded_at = models.DateTimeField(auto_now_add=True)

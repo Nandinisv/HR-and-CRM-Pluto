@@ -9,7 +9,6 @@ urlpatterns=[
     path('empdashboard',views.about,name='empdashboard'),   
     path('empprojects/', views.empprojects, name='empprojects'),
     path('upload/<int:project_id>/', views.upload_file, name='upload_file'),
-    path('salary.html/',views.salary,name='salary'),
     path('todo/', views.emp_todo, name='emp_todolist'),
     path('todo/edit/<int:todo_id>/', views.edit_todo, name='edit_todo'),
     path('todo/delete/<int:todo_id>/', views.delete_todo, name='delete_todo'),

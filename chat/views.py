@@ -40,7 +40,7 @@ def private_chat(request, username=None):
         'other_user': other_user,
         'employees':employees
     })
-    #chat/private_chat.html
+ 
     
 @login_required
 def chat_with_client(request, username=None):
@@ -91,7 +91,7 @@ def chat_with_employee(request, username=None):
         'other_user': other_user,
         'employees':employees
     })
-    #chat/private_chat.html
+
     
 @login_required
 def chat_with_admin(request, username=None):

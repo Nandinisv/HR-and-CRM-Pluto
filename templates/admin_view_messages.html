@@ -1,95 +1,198 @@
-<!-- admin_view_messages.html -->
 {% load static %}
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Submitted Contact Messages(home)</title>
-    <style>
-        body {
-            background: linear-gradient(to right, #e3f2fd, #ffffff);
-            font-family: 'Poppins', sans-serif;
-        }
+  <meta charset="UTF-8">
+  <title>Submitted Contact Messages</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(120deg, #fef3f3, #f7f8fc, #edf4ff);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
 
-        .container {
-            max-width: 1000px;
-            margin-top: 60px;
-        }
+    .back-btn {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      background-color: rgba(0, 0, 0, 0.4);
+      padding: 10px 16px;
+      border-radius: 8px;
+      z-index: 1000;
+    }
 
-        .custom-card {
-            background: #ffffff;
-            border-radius: 15px;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
-            padding: 30px;
-            
-        }
+    .back-btn a {
+      text-decoration: none;
+      color: #ffffff;
+      font-weight: bold;
+      font-size: 16px;
+    }
 
-        h2 {
-            font-weight: 600;
-            margin-bottom: 25px;
-            text-align: center;
-            color: #0d6efd;
-            letter-spacing: 0.5px;
-        }
+    .container {
+      max-width: 1000px;
+      margin: 100px auto 40px;
+      padding: 30px;
+      background: rgba(255, 255, 255, 0.5);
+      backdrop-filter: blur(12px);
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+      animation: fadeIn 1s ease;
+    }
 
-        table {
-            margin-top: 20px;
-        }
+    h2 {
+      text-align: center;
+      font-size: 30px;
+      font-weight: 600;
+      color: #333;
+      margin-bottom: 30px;
+      border-bottom: 2px dashed #c89efc;
+      padding-bottom: 10px;
+    }
 
-        .table thead {
-            background-color: #0d6efd;
-            color: #ffffff;
-        }
+    .message-card {
+      background: linear-gradient(135deg, #fdf6ff, #e7f0ff, #fef3f8);
+      border-radius: 16px;
+      padding: 24px 24px 20px 24px;
+      margin-bottom: 25px;
+      box-shadow: 0 8px 25px rgba(204, 171, 255, 0.2);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      animation: popIn 0.7s ease forwards;
+      position: relative;
+    }
 
-        .table tbody tr:nth-child(odd) {
-            background-color: #f8f9fa;
-        }
+    .message-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 30px rgba(192, 132, 252, 0.2);
+    }
 
-        .table th, .table td {
-            vertical-align: middle;
-        }
+    .message-icon {
+      font-size: 24px;
+      margin-bottom: 12px;
+      color: #0d6efd;
+      background: #e6f0ff;
+      display: inline-block;
+      padding: 8px;
+      border-radius: 10px;
+      box-shadow: 0 3px 8px rgba(13, 110, 253, 0.15);
+    }
 
-        .no-msg {
-            color: #6c757d;
-            font-style: italic;
-        }
+    .message-field {
+      margin-bottom: 12px;
+      font-size: 15px;
+    }
 
-        .card-header-icon {
-            font-size: 22px;
-            margin-right: 10px;
-            color: #0d6efd;
-        }
-    </style>
+    .label {
+      font-weight: 600;
+      color: #444;
+    }
+
+    .value {
+      margin-left: 6px;
+      color: #555;
+    }
+
+    .submitted-at {
+      position: absolute;
+      top: 18px;
+      right: 24px;
+      background: linear-gradient(to right, #c89efc, #a1c4fd);
+      color: #fff;
+      font-size: 12px;
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-weight: 600;
+      box-shadow: 0 2px 6px rgba(160, 120, 255, 0.3);
+    }
+
+    .no-msg {
+      text-align: center;
+      color: #888;
+      font-style: italic;
+      font-size: 16px;
+      margin-top: 20px;
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        margin: 80px 20px;
+        padding: 20px;
+      }
+
+      .submitted-at {
+        top: 12px;
+        right: 16px;
+        font-size: 11px;
+        padding: 5px 8px;
+      }
+
+      h2 {
+        font-size: 24px;
+      }
+
+      .message-icon {
+        font-size: 20px;
+        margin-bottom: 10px;
+      }
+    }
+  </style>
 </head>
 <body>
-    <div class="container mt-5">
-        <h2>Submitted Contact Messages</h2>
 
-        <table class="table table-bordered mt-3">
-            <thead>
-                <tr>
-                    <th>Name</th>
-                    <th>Email</th>
-                    <th>Phone</th>
-                    <th>Message</th>
-                    <th>Submitted At</th>
-                </tr>
-            </thead>
-            <tbody>
-                {% for msg in messages %}
-                    <tr>
-                        <td>{{ msg.name }}</td>
-                        <td>{{ msg.email }}</td>
-                        <td>{{ msg.phone }}</td>
-                        <td>{{ msg.message }}</td>
-                        <td>{{ msg.submitted_at }}</td>
-                    </tr>
-                {% empty %}
-                    <tr>
-                        <td colspan="5" class="text-center">No messages submitted yet.</td>
-                    </tr>
-                {% endfor %}
-            </tbody>
-        </table>
+<!-- 🔙 Back Button -->
+<div class="back-btn">
+  <a href="javascript:history.back()">&larr; Back</a>
+</div>
+
+<div class="container">
+  <h2>Submitted Contact Messages</h2>
+
+  {% for msg in messages %}
+    <div class="message-card">
+      <div class="submitted-at">{{ msg.submitted_at|date:"M d, Y • h:i A" }}</div>
+
+      <!-- ✉️ Icon -->
+      <div class="message-icon">📩</div>
+
+      <div class="message-field">
+        <span class="label">Name:</span>
+        <span class="value">{{ msg.name }}</span>
+      </div>
+
+      <div class="message-field">
+        <span class="label">Email:</span>
+        <span class="value">{{ msg.email }}</span>
+      </div>
+
+      <div class="message-field">
+        <span class="label">Phone:</span>
+        <span class="value">{{ msg.phone }}</span>
+      </div>
+
+      <div class="message-field">
+        <span class="label">Message:</span>
+        <span class="value">{{ msg.message }}</span>
+      </div>
     </div>
+  {% empty %}
+    <div class="no-msg">No messages submitted yet.</div>
+  {% endfor %}
+</div>
+
 </body>
 </html>

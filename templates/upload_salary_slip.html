@@ -1,66 +1,194 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Upload Salary Slip(Admin)</title>
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
-    <style>
-        body {
-            background-color: #f5f5f5;
-        }
-        .container {
-            margin-top: 80px;
-            background-color: white;
-            padding: 40px;
-            border-radius: 10px;
-            box-shadow: 0px 0px 10px rgba(0,0,0,0.1);
-        }
-        h2 {
-            margin-bottom: 30px;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <title>Upload Salary Slip (Admin)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(to right, #d1f7e8, #d0f0fd);
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .back-btn {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      background-color: rgba(0, 0, 0, 0.4);
+      padding: 10px 16px;
+      border-radius: 8px;
+      z-index: 999;
+    }
+
+    .back-btn a {
+      color: #fff;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 16px;
+    }
+
+    .main-wrapper {
+      width: 95%;
+      max-width: 1000px;
+      display: flex;
+      background-color: #ffffff;
+      border-radius: 20px;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+      overflow: hidden;
+    }
+
+    .left-section {
+      background: linear-gradient(135deg, #00c9a7, #007cf0);
+      color: white;
+      padding: 50px 30px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .left-section h2 {
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+
+    .left-section p {
+      font-size: 15px;
+      line-height: 1.6;
+      max-width: 300px;
+      text-align: center;
+    }
+
+    .right-section {
+      flex: 1;
+      padding: 50px 40px;
+      background-color: #f9fafc;
+    }
+
+    .right-section h3 {
+      font-size: 24px;
+      margin-bottom: 30px;
+      color: #2c3e50;
+    }
+
+    form .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #34495e;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 12px;
+      font-size: 15px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      background-color: white;
+    }
+
+    button[type="submit"] {
+      margin-top: 15px;
+      padding: 12px 24px;
+      background-color: #00b894;
+      color: white;
+      font-size: 15px;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    button[type="submit"]:hover {
+      background-color: #019875;
+    }
+
+    .text-right a.btn {
+      margin-top: 20px;
+      display: inline-block;
+      padding: 10px 20px;
+      font-size: 14px;
+      text-decoration: none;
+      border-radius: 8px;
+      color: white;
+      background-color: #0984e3;
+    }
+
+    .text-right a.btn:hover {
+      background-color: #006bb3;
+    }
+
+    @media(max-width: 768px) {
+      .main-wrapper {
+        flex-direction: column;
+      }
+
+      .left-section {
+        padding: 30px 20px;
+      }
+
+      .right-section {
+        padding: 30px 20px;
+      }
+    }
+  </style>
 </head>
 <body>
-    <div style="
-    position: absolute;
-    top: 20px;
-    left: 20px;
-    background-color: rgba(0, 0, 0, 0.4);
-    padding: 10px 16px;
-    border-radius: 8px;
-    z-index: 1000;
-    ">
-    <a href="javascript:history.back()" style="
-        text-decoration: none;
-        color: #ffffff;
-        font-weight: bold;
-        font-size: 16px;
-        ">
-        &larr; Back
-    </a>
-</div>
-<div class="container">
-    <h2>Upload Salary Slip</h2>
-    <form method="post" enctype="multipart/form-data">
+
+  <div class="back-btn">
+    <a href="javascript:history.back()">&larr; Back</a>
+  </div>
+
+  <div class="main-wrapper">
+    <!-- Left section with message -->
+    <div class="left-section">
+      <h2>Upload Salary Slip</h2>
+      <p>
+        Admins can securely upload monthly salary slips for employees here.
+      </p>
+    </div>
+
+    <!-- Right form section -->
+    <div class="right-section">
+      <h3>Upload Details</h3>
+      <form method="post" enctype="multipart/form-data">
         {% csrf_token %}
         <div class="form-group">
-            {{ form.employee.label_tag }}  
-            {{ form.employee }}
+          {{ form.employee.label_tag }}  
+          {{ form.employee }}
         </div>
         <div class="form-group">
-            {{ form.month.label_tag }}
-            {{ form.month }}
+          {{ form.month.label_tag }}
+          {{ form.month }}
         </div>
         <div class="form-group">
-            {{ form.slip_file.label_tag }}
-            {{ form.slip_file }}
+          {{ form.slip_file.label_tag }}
+          {{ form.slip_file }}
         </div>
-        <button type="submit" class="btn btn-success">Upload</button>
-    </form>
-    <div class="text-right mt-3">
-        <a href="{% url 'salary_slip_list_admin' %}" class="btn btn-primary">View Uploaded Slips</a>
+        <button type="submit">Upload</button>
+      </form>
+
+      <div class="text-right">
+        <a href="{% url 'salary_slip_list_admin' %}" class="btn">View Uploaded Slips</a>
+      </div>
     </div>
-</div>
+  </div>
 
 </body>
 </html>

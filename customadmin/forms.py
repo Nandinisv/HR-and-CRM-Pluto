@@ -1,5 +1,5 @@
 from django import forms
-from client.models import Client
+from client.models import Client, ClientProject
 from .models import Ticket, EmployeeSolution
 from django.contrib.auth.models import User
 from .models import Ticket,SalarySlip
@@ -37,7 +37,7 @@ class AssignTicketForm(forms.ModelForm):
 
     def __init__(self, *args, **kwargs):
         super(AssignTicketForm, self).__init__(*args, **kwargs)
-        self.fields['assigned_employee'].queryset = User.objects.all()  # or use a custom filter
+        self.fields['assigned_employee'].queryset = User.objects.all()  # o use a custom filter
         self.fields['assigned_employee'].widget.attrs.update({'class': 'form-control'})
 
 class EmployeeSolutionForm(forms.ModelForm):
@@ -51,9 +51,10 @@ class TaskAssignForm(forms.ModelForm):
         model = Task
         fields = ['project', 'assigned_to', 'description', 'submission_date']
 
-    def __init__(self, *args, **kwargs):
-        super(TaskAssignForm, self).__init__(*args, **kwargs)
+    def _init_(self, *args, **kwargs):
+        super(TaskAssignForm, self)._init_(*args, **kwargs)
         self.fields['assigned_to'].queryset = User.objects.filter(is_superuser=False)
+        self.fields['project'].queryset = ClientProject.objects.all().order_by('-created_at')
 
 class EstimateForm(forms.ModelForm):
     class Meta:
@@ -70,3 +71,4 @@ class SalarySlipForm(forms.ModelForm):
     class Meta:
         model = SalarySlip
         fields = ['employee', 'month', 'slip_file']
+        

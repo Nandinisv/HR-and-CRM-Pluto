@@ -1,18 +1,27 @@
 {% extends "base.html" %}
 {% block content %}
-<h2>My Tickets(client)</h2>
-<table>
-    <tr>
-        <th>Subject</th>
-        <th>Status</th>
-        <th>Notification</th>
-    </tr>
-    {% for ticket in tickets %}
-    <tr>
-        <td>{{ ticket.subject }}</td>
-        <td>{{ ticket.status }}</td>
-        <td>{{ ticket.client_notification|default:"-" }}</td>
-    </tr>
-    {% endfor %}
-</table>
+<div style="color: white;">
+    <h2>My Tickets (Client)</h2>
+    <table>
+        <tr>
+            <th>Subject</th>
+            <th>Status</th>
+            <th>Notification</th>
+        </tr>
+        {% for ticket in tickets %}
+        <tr>
+            <td>{{ ticket.subject }}</td>
+            <td>{{ ticket.status }}</td>
+            <td>
+                {% if ticket.client_notification %}
+                    {{ ticket.client_notification }}
+                {% else %}
+                    -
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
 {% endblock %}
+ 

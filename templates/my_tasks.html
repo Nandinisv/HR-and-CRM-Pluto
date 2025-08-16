@@ -2,117 +2,188 @@
 <html>
 <head>
     <title>My Tasks</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
     <style>
+        html, body {
+            height: 100%;
+        }
         body {
-            font-family: Arial, sans-serif;
-            background-color: #eef2f3;
+            font-family: 'Inter', 'Montserrat', Arial, sans-serif;
+            background: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%);
+            min-height: 100vh;
+            margin: 0;
+            padding: 0;
+            position: relative;
+            overflow-x: hidden;
+        }
+        /* SVG grid pattern overlay */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            z-index: 0;
+            pointer-events: none;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='30' width='1' height='60' fill='%236366f1' fill-opacity='0.07'/%3E%3Crect y='30' width='60' height='1' fill='%236366f1' fill-opacity='0.07'/%3E%3C/svg%3E");
+        }
+        .back-button {
+            position: fixed;
+            top: 24px;
+            left: 24px;
+            background: rgba(44, 62, 80, 0.85);
+            padding: 10px 18px;
+            border-radius: 10px;
+            z-index: 10;
+            box-shadow: 0 4px 16px rgba(44,62,80,0.10);
+        }
+        .back-button a {
+            text-decoration: none;
+            color: #fff;
+            font-weight: 600;
+            font-size: 16px;
+            letter-spacing: 0.5px;
         }
         .container {
             max-width: 800px;
-            margin: 40px auto;
-            padding: 20px;
-            background: white;
-            border-radius: 12px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            margin: 60px auto 40px auto;
+            padding: 32px 24px 24px 24px;
+            background: rgba(255,255,255,0.97);
+            border-radius: 18px;
+            box-shadow: 0 8px 32px rgba(99,102,241,0.10), 0 1.5px 8px rgba(99,102,241,0.08);
+            position: relative;
+            z-index: 2;
         }
         h2 {
             text-align: center;
-            margin-bottom: 20px;
+            margin-bottom: 24px;
+            font-family: 'Montserrat', 'Inter', Arial, sans-serif;
+            color: #6366f1;
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: 1px;
         }
         .task {
-            border: 1px solid #ddd;
-            padding: 15px;
-            margin-bottom: 15px;
-            border-radius: 8px;
-            background-color: #fafafa;
+            border: none;
+            padding: 20px 18px 16px 18px;
+            margin-bottom: 18px;
+            border-radius: 12px;
+            background: rgba(236, 239, 255, 0.85);
+            box-shadow: 0 2px 10px rgba(99,102,241,0.06);
+            position: relative;
+            transition: box-shadow 0.18s, background 0.18s;
+        }
+        .task:hover {
+            background: #e0e7ff;
+            box-shadow: 0 6px 18px rgba(99,102,241,0.13);
         }
         .task p {
-            margin: 5px 0;
+            margin: 7px 0;
+            font-size: 1em;
+            color: #222;
+        }
+        .status-pending, .status-completed {
+            display: inline-block;
+            padding: 5px 16px;
+            border-radius: 20px;
+            font-size: 0.98em;
+            font-weight: 700;
+            letter-spacing: 0.5px;
         }
         .status-pending {
-            color: orange;
-            font-weight: bold;
+            background: linear-gradient(90deg, #facc15 0%, #fcd34d 100%);
+            color: #b45309;
         }
         .status-completed {
-            color: green;
-            font-weight: bold;
+            background: linear-gradient(90deg, #10b981 0%, #34d399 100%);
+            color: #065f46;
+        }
+        .no-tasks {
+            text-align: center;
+            color: #9ca3af;
+            font-size: 1.1em;
+            margin-top: 40px;
+        }
+        button, input[type="checkbox"] {
+            cursor: pointer;
+        }
+        form {
+            display: inline;
+        }
+        @media (max-width: 700px) {
+            .container {
+                padding: 12px 2vw 10px 2vw;
+            }
+            h2 {
+                font-size: 1.2rem;
+            }
+            .task {
+                padding: 12px 6px 10px 6px;
+            }
         }
     </style>
 </head>
 <body>
-    <div style="
-      position: absolute;
-      top: 20px;
-      left: 20px;
-      background-color: rgba(0, 0, 0, 0.4);
-      padding: 10px 16px;
-      border-radius: 8px;
-      z-index: 1000;
-      ">
-        <a href="javascript:history.back()" style="
-            text-decoration: none;
-            color: #ffffff;
-            font-weight: bold;
-            font-size: 16px;
-            ">
-            &larr; Back
-        </a>
+    <div class="back-button">
+        <a href="javascript:history.back()">&larr; Back</a>
     </div>
-<div class="container">
-    {% if not user.is_superuser %}
-    <h2>My Assigned Tasks</h2>
-    {% else %}
-    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
-        <h2 style="margin: 0;">Tasks</h2>
-        <a href="{% url 'assign-task' %}" style="text-decoration: none;">
-            <button style="padding: 6px 12px; background-color: #4CAF50; color: white; border: none; border-radius: 4px; cursor: pointer;">
-                Create New Task
-            </button>
-        </a>
-    </div>
-    {% endif%}
-    {% if tasks %}
-        {% for task in tasks %}
-        <div class="task">
-            <p><strong>Project:</strong> {{ task.project.name }}</p>
-            <p><strong>Description:</strong> {{ task.description }}</p>
-            <p><strong>Submission Date:</strong> {{ task.submission_date }}</p>
-            <p><strong>Status:</strong> 
-                {% if task.completed %}
-                    <span class="status-completed">Completed</span>
-                {% else %}
-                    <span class="status-pending">Pending</span>
-                    {% if not user.is_superuser %}
-                    <br>
-                    <br>
-                    <form method="post" id="task-form" action="{% url 'update_task_status' %}">
-                        {% csrf_token %}
-                        <input type="checkbox" id="task_check" name="task_check" class="form-control" {% if task.completed %}checked{% endif %}>
-                        <label>Mark Completed</label>
-                        <input type="hidden" name="task_id" value="{{ task.id }}">
-                    </form>
-                    {% endif %}
-                {% endif %}
-            </p>
+    <div class="container">
+        {% if not user.is_superuser %}
+        <h2>My Assigned Tasks</h2>
+        {% else %}
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <h2 style="margin: 0;">Tasks</h2>
+            <a href="{% url 'assign-task' %}" style="text-decoration: none;">
+                <button style="padding: 8px 18px; background: linear-gradient(90deg, #6366f1 0%, #38bdf8 100%); color: white; border: none; border-radius: 6px; font-weight: 600; font-size: 1em; box-shadow: 0 2px 8px rgba(99,102,241,0.10);">
+                    Create New Task
+                </button>
+            </a>
         </div>
-        {% endfor %}
-    {% else %}
-        <p>No tasks assigned yet.</p>
-    {% endif %}
-</div>
+        {% endif %}
+        {% if tasks %}
+            {% for task in tasks %}
+            <div class="task">
+                <p><strong>Project:</strong> {{ task.project.name }}</p>
+                <p><strong>Description:</strong> {{ task.description }}</p>
+                <p><strong>Submission Date:</strong> {{ task.submission_date }}</p>
+                <p><strong>Status:</strong> 
+                    {% if task.completed %}
+                        <span class="status-completed">Completed</span>
+                    {% else %}
+                        <span class="status-pending">Pending</span>
+                        {% if not user.is_superuser %}
+                        <br><br>
+                        <form method="post" id="task-form-{{ task.id }}" action="{% url 'update_task_status' %}">
+                            {% csrf_token %}
+                            <input type="checkbox" id="task-check-{{ task.id }}" name="task_check" class="form-control" {% if task.completed %}checked{% endif %}>
+                            <label for="task-check-{{ task.id }}">Mark Completed</label>
+                            <input type="hidden" name="task_id" value="{{ task.id }}">
+                        </form>
+                        {% endif %}
+                    {% endif %}
+                </p>
+            </div>
+            {% endfor %}
+        {% else %}
+            <p class="no-tasks">No tasks assigned yet.</p>
+        {% endif %}
+    </div>
+    <script>
+        document.querySelectorAll('[id^="task-check-"]').forEach(function(checkbox) {
+            checkbox.addEventListener('change', function() {
+                const taskId = this.id.split('task-check-')[1];
+                const form = document.getElementById('task-form-' + taskId);
+                if (this.checked) {
+                    if (confirm('Is the task completed?')) {
+                        form.submit();
+                    } else {
+                        this.checked = false;
+                    }
+                } else {
+                    form.submit();
+                }
+            });
+        });
+    </script>
 </body>
-<script>
-document.getElementById('task_check').addEventListener('change', function() {
-    if (this.checked) {
-        if (confirm('Is the task completed?')) {
-            document.getElementById('task-form').submit();
-        } else {
-            this.checked = false;
-        }
-    } else {
-        document.getElementById('task-form').submit();
-    }
-});
-</script>
-
 </html>

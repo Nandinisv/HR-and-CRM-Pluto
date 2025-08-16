@@ -1,124 +1,297 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Add Event</title>
-    <style>
-        body {
-            font-family: 'Segoe UI', sans-serif;
-            margin: 40px;
-            background-color: #f5f7fa;
-        }
-        h2 {
-            color: #333;
-        }
-        form {
-            background: #fff;
-            padding: 20px;
-            margin-bottom: 40px;
-            border-radius: 8px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-        }
-        label {
-            display: block;
-            margin-top: 15px;
-            font-weight: bold;
-        }
-        input, textarea {
-            width: 100%;
-            padding: 10px;
-            margin-top: 5px;
-            border-radius: 6px;
-            border: 1px solid #ccc;
-        }
-        button {
-            margin-top: 20px;
-            padding: 10px 18px;
-            background: #28a745;
-            color: white;
-            border: none;
-            border-radius: 6px;
-            font-size: 16px;
-            cursor: pointer;
-        }
-        .message {
-            color: green;
-            font-weight: bold;
-        }
-        .event {
-            background: #fff;
-            padding: 15px;
-            margin-bottom: 15px;
-            border-left: 4px solid #007bff;
-            border-radius: 6px;
-        }
-        .event a {
-            margin-right: 10px;
-            color: #007bff;
-            text-decoration: none;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <title>Add Event</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-light: #f0f4f8;
+      --bg-dark: #1a1d24;
+      --card-light: #ffffff;
+      --card-dark: #2a2d38;
+      --text-light: #333;
+      --text-dark: #eee;
+      --accent-light: #6a5acd;
+      --accent-dark: #a98bff;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      margin: 0;
+      padding: 40px 20px;
+      background: var(--bg-light) url('https://www.transparenttextures.com/patterns/cubes.png');
+      color: var(--text-light);
+      transition: background 0.3s ease, color 0.3s ease;
+    }
+
+    body.dark {
+      background: var(--bg-dark) url('https://www.transparenttextures.com/patterns/cubes.png');
+      color: var(--text-dark);
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 30px;
+    }
+
+    .back-container a {
+      background-color: var(--accent-light);
+      padding: 10px 20px;
+      border-radius: 30px;
+      color: white;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 600;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+    }
+
+    body.dark .back-container a {
+      background-color: var(--accent-dark);
+    }
+
+    .toggle-switch {
+      cursor: pointer;
+      padding: 10px 18px;
+      background-color: var(--accent-light);
+      color: white;
+      border-radius: 25px;
+      font-weight: 600;
+    }
+
+    body.dark .toggle-switch {
+      background-color: var(--accent-dark);
+    }
+
+    h2 {
+      font-size: 28px;
+      margin-bottom: 20px;
+    }
+
+    form {
+      background: var(--card-light);
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+      margin-bottom: 50px;
+    }
+
+    body.dark form {
+      background: var(--card-dark);
+    }
+
+    label {
+      display: block;
+      margin-top: 20px;
+      font-weight: 600;
+    }
+
+    input, textarea {
+      width: 95%;
+      padding: 12px 14px;
+      margin-top: 6px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      font-size: 15px;
+      background-color: #f9f9f9;
+    }
+
+    body.dark input,
+    body.dark textarea {
+      background-color: #3a3e4a;
+      color: var(--text-dark);
+      border: 1px solid #555;
+    }
+
+    input:focus, textarea:focus {
+      border-color: var(--accent-light);
+      outline: none;
+      background-color: #fff;
+    }
+
+    body.dark input:focus,
+    body.dark textarea:focus {
+      border-color: var(--accent-dark);
+      background-color: #444;
+    }
+
+    button {
+      margin-top: 25px;
+      padding: 12px 24px;
+      background: linear-gradient(to right, #6a11cb, #2575fc);
+      color: white;
+      border: none;
+      border-radius: 30px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 0 12px rgba(100, 115, 255, 0.3);
+    }
+
+    .message {
+      color: #28a745;
+      font-weight: 600;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .event {
+      border-radius: 16px;
+      padding: 20px;
+      background: var(--card-light);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+      animation: fadeIn 0.6s ease;
+      color: var(--text-light);
+    }
+
+    body.dark .event {
+      background: var(--card-dark);
+      color: var(--text-dark);
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(10px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    .event .illustration {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      width: 50px;
+      height: 50px;
+      opacity: 0.7;
+    }
+
+    .event-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .event-info {
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .event a {
+      margin-top: 10px;
+      display: inline-block;
+      font-size: 13px;
+      color: #007bff;
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .event a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 600px) {
+      .event .illustration { width: 40px; height: 40px; }
+      form { padding: 20px; }
+    }
+  </style>
 </head>
 <body>
-    <div style="
-        margin-bottom: 20px;
-        padding: 10px;
-        background-color: #f8f9fa;
-        border-radius: 8px;
-        box-shadow: 0 0 5px rgba(0,0,0,0.1);
-        display: inline-block;
-    ">
-    <a href="javascript:history.back()" style="
-        text-decoration: none;
-        color: #3498db;
-        font-weight: bold;
-        font-size: 16px;
-    ">
-        &larr; Back
-    </a>
+
+<div class="container">
+  <div class="header">
+    <div class="back-container">
+      <a href="javascript:history.back()">&larr; Back</a>
     </div>
-    <h2>Add New Event</h2>
-    {% if message %}
-        {% for meassage in messages %}
-            <p class="meassage">{{ message }}</p>
-        {% endfor %}
-    {% endif %}
+    <div class="toggle-switch" onclick="toggleDarkMode()">🌓 Toggle Dark Mode</div>
+  </div>
 
-    <form method="post">
-        {% csrf_token %}
-        <label for="title">Event Title:</label>
-        <input type="text" name="title" required>
+  <h2>Add New Event</h2>
 
-        <label for="description">Description:</label>
-        <textarea name="description"></textarea>
+  {% if message %}
+    {% for message in messages %}
+      <p class="message">{{ message }}</p>
+    {% endfor %}
+  {% endif %}
 
-        <label for="date">Date:</label>
-        <input type="date" name="date" required>
+  <form method="post">
+    {% csrf_token %}
+    <label for="title">Event Title:</label>
+    <input type="text" name="title" required>
 
-        <label for="time">Time:</label>
-        <input type="time" name="time" required>
+    <label for="description">Description:</label>
+    <textarea name="description"></textarea>
 
-        <label for="location">Location:</label>
-        <input type="text" name="location">
+    <label for="date">Date:</label>
+    <input type="date" name="date" required>
 
-        <button type="submit">Add Event</button>
-    </form>
+    <label for="time">Time:</label>
+    <input type="time" name="time" required>
 
-    <h2> All Events </h2>
-    {% if events %}
-        {% for event in events %}
+    <label for="location">Location:</label>
+    <input type="text" name="location">
+
+    <button type="submit">Add Event</button>
+  </form>
+
+  <h2>All Events</h2>
+
+  {% if events %}
+    <div class="grid">
+      {% for event in events %}
         <div class="event">
-            <strong>{{ event.title }}</strong><br>
-            {{ event.date }} at {{ event.time }}
-            {{ event.description }}<br>
-            {% if event.location %}<em>Location:</em> {{ event.location }}<br>{% endif %}
+          <div class="illustration">
+            {% if event.category == "Webinar" %}
+              <img src="https://cdn-icons-png.flaticon.com/512/3062/3062634.png" alt="webinar" width="100%">
+            {% elif event.category == "Workshop" %}
+              <img src="https://cdn-icons-png.flaticon.com/512/2991/2991148.png" alt="workshop" width="100%">
+            {% elif event.category == "Meeting" %}
+              <img src="https://cdn-icons-png.flaticon.com/512/2621/2621006.png" alt="meeting" width="100%">
+            {% elif event.category == "Training" %}
+              <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png" alt="training" width="100%">
+            {% else %}
+              <img src="https://cdn-icons-png.flaticon.com/512/1828/1828884.png" alt="other" width="100%">
+            {% endif %}
+          </div>
+
+          <div class="event-title">{{ event.title }}</div>
+
+          <div class="event-info">
+            <strong>Date:</strong> {{ event.date }}<br>
+            <strong>Time:</strong> {{ event.time }}<br>
+            {% if event.location %}<strong>Location:</strong> {{ event.location }}<br>{% endif %}
+            {% if event.description %}<strong>Note:</strong> {{ event.description }}{% endif %}
+          </div>
+
+          <div style="margin-top: 10px;">
             <a href="{% url 'edit_event' event.id %}">Edit</a>
-                <a href="{% url 'delete_event' event.id %}" onclick="return confirm('Delete this event?');">Delete</a>
-            </div>
-        {% endfor %}
-    {% else %}
-        <p>No events found.</p>
-    {% endif %}
+            <a href="{% url 'delete_event' event.id %}" onclick="return confirm('Delete this event?');">Delete</a>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p>No events found.</p>
+  {% endif %}
+</div>
+
+<script>
+  function toggleDarkMode() {
+    document.body.classList.toggle("dark");
+  }
+</script>
+
 </body>
 </html>
-        

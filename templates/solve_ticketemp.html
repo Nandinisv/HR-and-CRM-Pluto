@@ -1,13 +1,117 @@
 {% extends "base.html" %}
 {% block content %}
-<h2>Solve Ticket #{{ ticket.id }}</h2>
-
-<p><strong>Subject:</strong> {{ ticket.subject }}</p>
-<p><strong>Description:</strong> {{ ticket.description }}</p>
-
-<form method="post">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <button type="submit">Submit Solution</button>
-</form>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+<style>
+    body {
+        font-family: 'Roboto', 'Montserrat', Arial, sans-serif;
+        background: linear-gradient(135deg, #f0b6d3, #a6c1ee);
+        min-height: 100vh;
+        margin: 0;
+        padding: 0;
+    }
+    .form-container {
+        max-width: 480px;
+        margin: 48px auto 0 auto;
+        background: #fff;
+        border-radius: 16px;
+        box-shadow: 0 4px 18px rgba(44,62,80,0.10);
+        padding: 32px 28px 24px 28px;
+    }
+    .form-container h2 {
+        text-align: center;
+        color: #234567;
+        font-family: 'Montserrat', 'Roboto', Arial, sans-serif;
+        font-size: 1.3rem;
+        font-weight: 700;
+        margin-top: 0;
+        margin-bottom: 22px;
+        letter-spacing: 0.5px;
+        position: relative;
+        padding-bottom: 10px;
+    }
+    .form-container h2::after {
+        content: "";
+        display: block;
+        margin: 12px auto 0 auto;
+        width: 48px;
+        height: 3px;
+        border-radius: 2px;
+        background: linear-gradient(90deg, #4e8cff 0%, #3ec6e0 100%);
+        opacity: 0.7;
+    }
+    .form-container p {
+        color: #2d3a4a;
+        font-size: 0.98em;
+        margin-bottom: 10px;
+        margin-top: 0;
+        font-family: 'Roboto', Arial, sans-serif;
+    }
+    .form-container strong {
+        color: #234567;
+        font-weight: 600;
+        font-family: 'Montserrat', 'Roboto', Arial, sans-serif;
+    }
+    form {
+        margin-top: 18px;
+    }
+    form input, form textarea, form select {
+        width: 100%;
+        padding: 10px 12px;
+        border-radius: 7px;
+        border: 1.2px solid #b6c6e3;
+        font-size: 0.98em;
+        font-family: 'Roboto', Arial, sans-serif;
+        background: #f8fafc;
+        color: #232946;
+        margin-bottom: 14px;
+        transition: border 0.2s, box-shadow 0.2s;
+        box-shadow: 0 1px 4px rgba(99,102,241,0.04);
+        outline: none;
+    }
+    form input:focus, form textarea:focus, form select:focus {
+        border: 1.2px solid #4e8cff;
+        box-shadow: 0 2px 8px rgba(99,102,241,0.13);
+    }
+    button[type="submit"] {
+        background: linear-gradient(90deg, #4e8cff 0%, #3ec6e0 100%);
+        color: #fff;
+        padding: 9px 28px;
+        border-radius: 7px;
+        font-size: 1em;
+        font-weight: 600;
+        font-family: 'Montserrat', 'Roboto', Arial, sans-serif;
+        border: none;
+        box-shadow: 0 1px 4px rgba(62,198,224,0.08);
+        transition: background 0.2s, box-shadow 0.2s, transform 0.1s;
+        cursor: pointer;
+        margin-top: 8px;
+    }
+    button[type="submit"]:hover {
+        background: linear-gradient(90deg, #3ec6e0 0%, #4e8cff 100%);
+        box-shadow: 0 2px 8px rgba(62,198,224,0.13);
+        color: #fff;
+        transform: translateY(-2px) scale(1.03);
+    }
+    @media (max-width: 600px) {
+        .form-container {
+            max-width: 98vw;
+            padding: 14px 2vw 10px 2vw;
+        }
+        .form-container h2 {
+            font-size: 1.05rem;
+        }
+    }
+</style>
+<div class="form-container">
+    <h2>Solve Ticket #{{ ticket.id }}</h2>
+    <p><strong>Subject:</strong> {{ ticket.subject }}</p>
+    <p><strong>Description:</strong> {{ ticket.description }}</p>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <div style="display: flex; justify-content: center;">
+            <button type="submit">Submit Solution</button>
+        </div>
+    </form>
+</div>
 {% endblock %}

@@ -1,3 +1,4 @@
+{% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -13,7 +14,7 @@
             --danger: #ef4444;
             --dark: #1e293b;
             --light: #f8fafc;
-            --gray: #94a3b8;
+            --gray: #94a3b8; 
             --border: #e2e8f0;
         }
         
@@ -25,7 +26,11 @@
         
         body {
             font-family: 'Inter', sans-serif;
-            background-color: #f1f5f9;
+            background-image: url("{% static 'adm/img/proj.jpg'%}");
+            background-size: cover;             
+            background-repeat: no-repeat;       
+            background-position: center center; 
+            background-attachment: fixed; 
             color: var(--dark);
             line-height: 1.6;
             padding: 2rem;
@@ -36,7 +41,9 @@
         }
         
         .form-container {
-            background: white;
+            background: rgba(221, 219, 219, 0.76); 
+            backdrop-filter: blur(20px);           
+            -webkit-backdrop-filter: blur(20px);
             border-radius: 12px;
             box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
             width: 100%;
@@ -58,7 +65,7 @@
         }
         
         .form-header p {
-            color: var(--gray);
+            color: black;
             font-size: 0.95rem;
         }
         
@@ -144,11 +151,11 @@
             width: 100%;
             cursor: pointer;
             transition: all 0.3s ease;
+            border-color: black;
         }
         
         .file-upload-btn:hover {
-            border-color: var(--primary);
-            background-color: var(--primary-light);
+            border-color: blue;
         }
         
         .file-upload-input {
@@ -160,7 +167,7 @@
             height: 100%;
             cursor: pointer;
         }
-        
+
         @media (max-width: 768px) {
             .date-group {
                 grid-template-columns: 1fr;
@@ -178,25 +185,26 @@
     </style>
 </head>
 <body>
-    <div class="form-container">
-        <div style="
-      position: absolute;
-      top: 20px;
-      left: 20px;
-      background-color: rgba(0, 0, 0, 0.4);
-      padding: 10px 16px;
-      border-radius: 8px;
-      z-index: 1000;
-      ">
-      <a href="javascript:history.back()" style="
-          text-decoration: none;
-          color: #ffffff;
-          font-weight: bold;
-          font-size: 16px;
-      ">
-          &larr; Back
-      </a>
+    <div style="
+        position: absolute;
+        top: 20px;
+        left: 20px;
+        background-color: rgba(0, 0, 0, 0.4);
+        padding: 10px 16px;
+        border-radius: 8px;
+        z-index: 1000;
+        ">
+        <a href="javascript:history.back()" style="
+            text-decoration: none;
+            color: #ffffff;
+            font-weight: bold;
+            font-size: 16px;
+            ">
+            &larr; Back
+        </a>
     </div>
+    <div class="form-container">
+    
         <div class="form-header">
             <h1>Assign New Project</h1>
             <p>Fill out the form below to create and assign a new project</p>
@@ -217,9 +225,9 @@
             <div class="form-group">
                 <label for="client">Client</label>
                 <select id="client" name="client" class="form-control" required>
-                    <option value="" disabled selected>Select Client</option>
+                    <option disabled selected>Select Client</option>
                     {% for client in clients %}
-                        <option value="{{ client.id }}">{{ client.company_name }}</option>
+                        <option value="{{ client.id }}">{{ client.user }}</option>
                     {% endfor %}
                 </select>
             </div>
@@ -232,7 +240,7 @@
             <div class="form-group">
                 <label for="employee">Assign To</label>
                 <select id="employee" name="employee" class="form-control" required>
-                    <option value="" disabled selected>Select team member</option>
+                    <option disabled selected>Select team member</option>
                     {% for employee in employees %}
                         <option value="{{ employee.id }}">{{ employee.user.username }}</option>
                     {% endfor %}
@@ -260,7 +268,7 @@
                             <line x1="12" y1="3" x2="12" y2="15"></line>
                         </svg>
                         <div>Click to upload files or drag and drop</div>
-                        <div style="font-size: 0.8rem; color: var(--gray); margin-top: 0.5rem;">PDF, DOCX, XLSX up to 10MB</div>
+                        <div style="font-size: 0.8rem; color:blue; margin-top: 0.5rem;">PDF, DOCX, XLSX up to 10MB</div>
                         <input type="file" id="project_file" name="project_file" class="file-upload-input">
                     </div>
                 </div>

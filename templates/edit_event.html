@@ -1,95 +1,216 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Edit Event(Admin)</title>
-    <style>
-        body {
-            font-family: 'Segoe UI', sans-serif;
-            margin: 40px;
-            background-color: #f0f2f5;
-        }
-        form {
-            background: #fff;
-            padding: 25px;
-            border-radius: 10px;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-        }
-        h2 {
-            color: #444;
-            margin-bottom: 20px;
-            text-align: center;
-        }
-        label {
-            display: block;
-            margin-top: 15px;
-            font-weight: bold;
-        }
-        input, textarea {
-            width: 100%;
-            padding: 10px;
-            margin-top: 5px;
-            border-radius: 6px;
-            border: 1px solid #ccc;
-        }
-        button {
-            margin-top: 20px;
-            padding: 10px 18px;
-            background: #007bff;
-            color: white;
-            border: none;
-            border-radius: 6px;
-            font-size: 16px;
-            cursor: pointer;
-        }
-        a {
-            display: inline-block;
-            margin-top: 20px;
-            color: #007bff;
-            text-decoration: none;
-        }
-    </style>
-</head>
-<body>
-    <div style="
-      position: absolute;
+  <meta charset="UTF-8">
+  <title>Edit Event (Admin)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-light: #f4f7fb;
+      --bg-dark: #12151c;
+      --card-light: rgba(255, 255, 255, 0.8);
+      --card-dark: rgba(40, 44, 60, 0.8);
+      --text-light: #222;
+      --text-dark: #f0f2f5;
+      --accent-light: #6a5acd;
+      --accent-dark: #a98bff;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      margin: 0;
+      padding: 40px 20px;
+      background: var(--bg-light) url('https://www.transparenttextures.com/patterns/cubes.png');
+      color: var(--text-light);
+      transition: all 0.3s ease;
+    }
+
+    body.dark {
+      background: var(--bg-dark) url('https://www.transparenttextures.com/patterns/cubes.png');
+      color: var(--text-dark);
+    }
+
+    .container {
+      max-width: 650px;
+      margin: auto;
+    }
+
+    .back-btn {
+      position: fixed;
       top: 20px;
       left: 20px;
-      background-color:#f0f2f5;
-      padding: 10px 16px;
-      border-radius: 8px;
+      background-color: var(--accent-light);
+      color: white;
+      padding: 10px 18px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
       z-index: 1000;
-      ">
-       <a href="javascript:history.back()" style="
-            text-decoration: none;
-            color: black;
-            font-weight: bold;
-            font-size: 16px;
-            ">
-            &larr; Back
-        </a>
-    </div>
+      transition: 0.3s ease;
+    }
+
+    body.dark .back-btn {
+      background-color: var(--accent-dark);
+    }
+
+    .toggle-btn {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background-color: var(--accent-light);
+      color: white;
+      padding: 10px 18px;
+      border-radius: 30px;
+      font-weight: 600;
+      cursor: pointer;
+      z-index: 1000;
+      transition: background 0.3s ease;
+    }
+
+    body.dark .toggle-btn {
+      background-color: var(--accent-dark);
+    }
+
+    h2 {
+      text-align: center;
+      font-size: 30px;
+      margin-bottom: 25px;
+    }
+
+    form {
+      background: var(--card-light);
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.1);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+
+    body.dark form {
+      background: var(--card-dark);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    label {
+      display: block;
+      margin-top: 18px;
+      font-weight: 600;
+    }
+
+    input, textarea {
+      width: 95%;
+      padding: 12px 14px;
+      margin-top: 6px;
+      border-radius: 12px;
+      border: 1px solid #ccc;
+      font-size: 15px;
+      background-color: #f9f9f9;
+      transition: all 0.3s ease;
+    }
+
+    body.dark input,
+    body.dark textarea {
+      background-color: #303342;
+      color: var(--text-dark);
+      border: 1px solid #555;
+    }
+
+    input:focus, textarea:focus {
+      border-color: var(--accent-light);
+      outline: none;
+      background-color: #fff;
+    }
+
+    body.dark input:focus,
+    body.dark textarea:focus {
+      border-color: var(--accent-dark);
+      background-color: #444857;
+    }
+
+    button {
+      margin-top: 30px;
+      width: 100%;
+      padding: 14px 20px;
+      background: linear-gradient(to right, #6a11cb, #2575fc);
+      color: white;
+      border: none;
+      border-radius: 30px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 0 15px rgba(100, 115, 255, 0.4);
+      transition: all 0.3s ease;
+    }
+
+    .link-back {
+      text-align: center;
+      margin-top: 30px;
+    }
+
+    .link-back a {
+      color: #007bff;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .link-back a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 600px) {
+      form {
+        padding: 20px;
+      }
+
+      .toggle-btn,
+      .back-btn {
+        padding: 8px 14px;
+        font-size: 13px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Back and Toggle Buttons -->
+  <a href="javascript:history.back()" class="back-btn">&larr; Back</a>
+  <div class="toggle-btn" onclick="toggleDarkMode()">🌓 Toggle Mode</div>
+
+  <div class="container">
     <h2>Edit Event</h2>
+
     <form method="post">
-        {% csrf_token %}
-        <label for="title">Event Title:</label>
-        <input type="text" name="title" value="{{ event.title }}" required>
+      {% csrf_token %}
+      <label for="title">Event Title:</label>
+      <input type="text" name="title" value="{{ event.title }}" required>
 
-        <label for="description">Description:</label>
-        <textarea name="description">{{ event.description }}</textarea>
+      <label for="description">Description:</label>
+      <textarea name="description" rows="3">{{ event.description }}</textarea>
 
-        <label for="date">Date:</label>
-        <input type="date" name="date" value="{{ event.date }}" required>
+      <label for="date">Date:</label>
+      <input type="date" name="date" value="{{ event.date }}" required>
 
-        <label for="time">Time:</label>
-        <input type="time" name="time" value="{{ event.time }}" required>
+      <label for="time">Time:</label>
+      <input type="time" name="time" value="{{ event.time }}" required>
 
-        <label for="location">Location:</label>
-        <input type="text" name="location" value="{{ event.location }}">
+      <label for="location">Location:</label>
+      <input type="text" name="location" value="{{ event.location }}">
 
-        <button type="submit">Save Changes</button>
+      <button type="submit">Save Changes</button>
     </form>
 
-    <a href="{% url 'add_event' %}">← Back to Event List</a>
+    <div class="link-back">
+      <a href="{% url 'add_event' %}">← Back to Event List</a>
+    </div>
+  </div>
+
+  <script>
+    function toggleDarkMode() {
+      document.body.classList.toggle("dark");
+    }
+  </script>
+
 </body>
 </html>

@@ -63,7 +63,7 @@ def add_project(request):
             Notification.objects.create(
                 message=f"New project submitted: {project.title}",
                 project=project,
-                user=request.user
+                client=request.user,
             )
             return redirect('project_list')
     else:

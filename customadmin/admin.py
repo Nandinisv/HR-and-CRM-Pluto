@@ -1,5 +1,3 @@
-
-
 from django.contrib import admin
 from django.urls import path
 from django.shortcuts import render, redirect
@@ -34,6 +32,7 @@ class CustomAdmin(admin.ModelAdmin):
 
 admin.site.register(Employee, CustomAdmin)
 admin.site.register(Todo)
+
 @admin.register(Attendance)
 class AttendanceAdmin(admin.ModelAdmin):
     list_display = ('user', 'date', 'check_in', 'check_out')

@@ -243,11 +243,6 @@ def see_clients(request):
     clients = Client.objects.all()
     return render(request, 'see_client.html', {'clients': clients})
 
-@staff_member_required
-def attendance_list(request):
-    attendance_records = Attendance.objects.select_related('user').order_by('-date')
-    return render(request, 'attendance_list.html', {'attendance_records': attendance_records})
-
 
 def add_client(request):
     if request.method == 'POST':
@@ -255,8 +250,8 @@ def add_client(request):
         password = request.POST.get('password')
         email = request.POST.get('email')
         profile_image = request.FILES.get('profile_image')
-        company_name = request.POST.get('company_name')  # New
-        company_description = request.POST.get('company_description')  # New
+        company_name = request.POST.get('company_name')  
+        company_description = request.POST.get('company_description')  
 
         if User.objects.filter(username=username).exists():
             messages.error(request, "Username already exists.")
@@ -264,7 +259,7 @@ def add_client(request):
 
         try:
             user = User.objects.create_user(username=username, password=password, email=email)
-            # 
+ 
             Client.objects.create(
                 user=user,
                 profile_image=profile_image,
@@ -434,11 +429,16 @@ def update_task_status(request):
         return redirect('my-tasks') 
     
 def adminprojects(request):
-    if request.user.is_superuser :
-        projects = Project.objects.all()
-        return render(request, 'projectList.html', {'projects': projects})
-    else :
+    if not request.user.is_superuser:
         return HttpResponse("You are not linked to an admin.")
+
+    projects = Project.objects.all().select_related("client", "assigned_to")
+
+    return render(request, "projectList.html", {
+        "projects": projects,
+        "no_projects": not projects.exists()
+    })
+
 
 @login_required
 def add_estimate(request):

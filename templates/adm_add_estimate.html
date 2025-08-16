@@ -1,50 +1,122 @@
-<!-- templates/customadmin/add_estimate.html -->
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
     <title>Add Estimate</title>
     <style>
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: lightgrey;
             margin: 0;
-            padding: 40px;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #d6f5f2;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Decorative background bubbles */
+        .background-bubbles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .bubble {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(56, 178, 172, 0.15);
+            animation: float 20s infinite ease-in-out;
+        }
+
+        .bubble1 {
+            width: 200px;
+            height: 200px;
+            top: 10%;
+            left: 5%;
+        }
+
+        .bubble2 {
+            width: 300px;
+            height: 300px;
+            top: 60%;
+            left: -80px;
+        }
+
+        .bubble3 {
+            width: 250px;
+            height: 250px;
+            top: 30%;
+            right: -120px;
+        }
+
+        .blob {
+            position: absolute;
+            top: -150px;
+            right: -100px;
+            width: 400px;
+            height: 400px;
+            background: linear-gradient(135deg, #7de2d1, #baf2e9);
+            border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%;
+            z-index: -1;
+            opacity: 0.3;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-30px);
+            }
+        }
+
+        .top-bar {
+            margin: 40px 0 20px 40px;
+            width: fit-content;
+            padding: 10px 16px;
+            background-color: rgba(255,255,255,0.9);
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+        }
+
+        .top-bar a {
+            text-decoration: none;
+            color: #2c7a7b;
+            font-weight: 600;
+            font-size: 16px;
         }
 
         .container {
-            max-width: 700px;
+            max-width: 750px;
             margin: auto;
             background: white;
-            padding: 30px;
-            border-radius: 10px;
-            box-shadow: 0 0 10px rgba(0,0,0,0.08);
-        }
-
-        .header {
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
             display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 25px;
+            flex-direction: column;
+            gap: 20px;
+            position: relative;
+            z-index: 1;
         }
 
-        .header h2 {
+        h2 {
             margin: 0;
-            font-size: 24px;
-            color: #333;
+            font-size: 26px;
+            color: #2f4f4f;
         }
 
         .view-btn {
-            background-color: #6c757d;
+            background-color: #38b2ac;
             color: white;
             text-decoration: none;
-            padding: 10px 16px;
-            border-radius: 6px;
+            padding: 10px 18px;
+            border-radius: 8px;
             font-size: 14px;
-            font-weight: 500;
-        }
-
-        form {
-            margin-top: 20px;
+            font-weight: 600;
         }
 
         form p {
@@ -55,7 +127,7 @@
             display: block;
             font-weight: 600;
             margin-bottom: 6px;
-            color: #444;
+            color: #333;
         }
 
         input[type="text"],
@@ -63,58 +135,71 @@
         select,
         textarea {
             width: 100%;
-            padding: 10px;
-            border-radius: 6px;
+            padding: 12px;
+            border-radius: 10px;
             border: 1px solid #ccc;
             font-size: 14px;
-            background-color: #fdfdfd;
+            background-color: #f7fafc;
+            transition: border 0.3s;
+        }
+
+        input[type="text"]:focus,
+        input[type="file"]:focus,
+        textarea:focus,
+        select:focus {
+            border-color: #38b2ac;
+            outline: none;
         }
 
         button[type="submit"] {
-            margin-top: 10px;
-            background-color: #007bff;
+            margin-top: 15px;
+            background-color: #38b2ac;
             color: white;
-            padding: 10px 18px;
+            padding: 12px 20px;
             border: none;
-            border-radius: 6px;
-            font-size: 15px;
+            border-radius: 8px;
+            font-size: 16px;
             cursor: pointer;
+            transition: background-color 0.3s;
         }
 
         button[type="submit"]:hover {
-            background-color: #0056b3;
+            background-color: #2c7a7b;
         }
+
+        .d-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
     </style>
 </head>
-<body class="p-5">
-    <div style="
-        margin-bottom: 20px;
-        padding: 10px;
-        background-color: #f8f9fa;
-        border-radius: 8px;
-        box-shadow: 0 0 5px rgba(0,0,0,0.1);
-        display: inline-block;
-    ">
-    <a href="javascript:history.back()" style="
-        text-decoration: none;
-        color: #3498db;
-        font-weight: bold;
-        font-size: 16px;
-    ">
-        &larr; Back
-    </a>
+<body>
+
+    <!-- Decorative Bubbles and Blob -->
+    <div class="background-bubbles">
+        <div class="bubble bubble1"></div>
+        <div class="bubble bubble2"></div>
+        <div class="bubble bubble3"></div>
+        <div class="blob"></div>
     </div>
+
+    <div class="top-bar">
+        <a href="javascript:history.back()">&larr; Back</a>
+    </div>
+
     <div class="container">
-        <div class="d-flex justify-content-between align-items-center mb-4">
+        <div class="d-flex">
             <h2>Upload Estimate</h2>
-            <a href="{% url 'view_estimates' %}" class="btn btn-secondary">View All Estimates</a>
+            <a href="{% url 'view_estimates' %}" class="view-btn">View All Estimates</a>
         </div>
-        <!-- <h2 class="mb-4">Upload Estimate</h2> -->
         <form method="post" enctype="multipart/form-data">
-           {% csrf_token %}
-           {{ form.as_p }}
-            <button type="submit" class="btn btn-primary">Upload</button>
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Upload</button>
         </form>
     </div>
+
 </body>
 </html>

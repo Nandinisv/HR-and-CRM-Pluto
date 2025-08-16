@@ -1,5 +1,3 @@
-# employee/admin.py
-
 from django.contrib import admin
 from .models import Employee, Project, Task
 from django.contrib.auth.models import User

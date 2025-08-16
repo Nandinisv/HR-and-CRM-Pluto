@@ -7,7 +7,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     
-    body {
+  body {
     font-family: 'Inter', sans-serif;
     margin: 0;
     padding: 0;
@@ -88,7 +88,7 @@
     background-color: #eaeaea;
   }
   .message-success {
-    color: green;
+    color: rgb(242, 247, 242);
   }
   .message-error {
     color: red;
@@ -112,8 +112,8 @@
           color: #ffffff;
           font-weight: bold;
           font-size: 16px;
-      ">
-          &larr; Back
+        ">
+        &larr; Back
       </a>
     </div>
 
@@ -121,7 +121,7 @@
       
       {% if messages %}
         <div class="message-box">
-          {% for messages in messages %}
+          {% for message in messages %}
           <div class="message-{{ message.tags}}">
             {{ message}}
           </div>

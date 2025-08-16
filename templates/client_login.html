@@ -3,68 +3,168 @@
 <head>
     <meta charset="UTF-8">
     <title>Client Login</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Google Fonts (optional, for even more modern look) -->
+    <link href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@400;700&display=swap" rel="stylesheet">
     <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
         body {
-            background-color: #f0f2f5;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            display: flex;
-            justify-content: center;
-            align-items: center;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: linear-gradient(to right, #0052cc, #3399ff);
             height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
         }
 
-        .login-form {
+        /* Container */
+        .login-wrapper {
+            width: 950px;
+            max-width: 95%;
+            display: flex;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+            position: relative;
+            z-index: 2;
             background: #fff;
-            padding: 30px;
-            border-radius: 10px;
-            box-shadow: 0px 0px 15px rgba(0,0,0,0.1);
-            width: 350px;
         }
 
-        h2 {
+        /* Left Welcome Board */
+        .welcome-board {
+            width: 45%;
+            background: linear-gradient(135deg, #0066cc, #3399ff);
+            padding: 60px 40px;
+            color: white;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .welcome-board h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+
+        .welcome-board p {
+            font-size: 14px;
+            line-height: 1.5;
+            opacity: 0.9;
+        }
+
+        /* Bubbles */
+        .bubble {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.15);
+            z-index: 1;
+        }
+
+        .bubble1 {
+            width: 200px;
+            height: 200px;
+            top: 20px;
+            left: 20px;
+        }
+
+        .bubble2 {
+            width: 150px;
+            height: 150px;
+            bottom: -60px;
+            left: 30px;
+        }
+
+        .bubble3 {
+            width: 120px;
+            height: 120px;
+            bottom: -40px;
+            right: -30px;
+        }
+
+        /* Right Form Area */
+        .form-area {
+            width: 55%;
+            background: #ffffff;
+            padding: 60px 50px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .form-area h2 {
             text-align: center;
             margin-bottom: 25px;
+            color: #002244;
+            font-size: 28px;
         }
 
-        label {
+        form label {
             display: block;
             margin-bottom: 8px;
-            font-weight: bold;
+            font-weight: 600;
+            color: #004b91;
+            font-size: 15px;
         }
 
-        input[type="text"], input[type="password"] {
+        form input[type="text"], form input[type="password"] {
             width: 100%;
-            padding: 10px;
-            margin-bottom: 18px;
+            padding: 12px;
+            margin-bottom: 15px;
+            border-radius: 10px;
             border: 1px solid #ccc;
-            border-radius: 6px;
-        }
-
-        button {
-            width: 100%;
-            padding: 10px;
-            background-color: #3498db;
-            border: none;
-            color: white;
-            border-radius: 6px;
-            cursor: pointer;
             font-size: 16px;
+            transition: 0.3s;
         }
 
-        button:hover {
-            background-color: #2980b9;
+        form input:focus {
+            border-color: #3399ff;
+            box-shadow: 0 0 5px rgba(51, 153, 255, 0.3);
+            outline: none;
         }
 
-        .message {
-            color: red;
+        .btn-primary {
+            width: 100%;
+            background-color: #004b91;
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-bottom: 10px;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .btn-primary:hover {
+            background-color: #00345f;
+        }
+
+        .messages, .message {
+            list-style: none;
+            margin-bottom: 10px;
+            padding: 0;
+        }
+
+        .messages li, .message {
+            background-color: #f8d7da;
+            color: #721c24;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #f5c6cb;
+            margin-bottom: 5px;
+            font-weight: bold;
             text-align: center;
-            margin-top: 10px;
         }
-    </style>
-</head>
-<body>
-    <body style="background-color: rgba(0,0,0,0.1); position: relative; min-height: 100vh;">
-        <div style="
+
+        /* Back Button */
+        .back-btn {
             position: fixed;
             top: 20px;
             left: 20px;
@@ -72,30 +172,65 @@
             padding: 10px 16px;
             border-radius: 8px;
             z-index: 9999;
-        ">
-        <a href="javascript:history.back()" style="
+        }
+        .back-btn a {
             text-decoration: none;
             color: #ffffff;
             font-weight: bold;
             font-size: 16px;
-        ">
-        &larr; Back
-        </a>
+        }
+
+        @media (max-width: 768px) {
+            .login-wrapper {
+                flex-direction: column;
+            }
+            .welcome-board, .form-area {
+                width: 100%;
+                padding: 30px;
+            }
+            .bubble {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Back Button -->
+    <div class="back-btn">
+        <a href="javascript:history.back()">&larr; Back</a>
     </div>
-    <form method="POST" class="login-form">
-        <h2>Client Login</h2>
-        {% csrf_token %}
-        <label for="username">Username:</label>
-        <input type="text" name="username" required>
 
-        <label for="password">Password:</label>
-        <input type="password" name="password" required>
+    <!-- Decorative Bubbles -->
+    <div class="bubble bubble1"></div>
+    <div class="bubble bubble2"></div>
+    <div class="bubble bubble3"></div>
 
-        <button type="submit">Login</button>
+    <!-- Login Box -->
+    <div class="login-wrapper">
+        <!-- Left Welcome Section -->
+        <div class="welcome-board">
+            <h1>CLIENT LOGIN</h1>
+            <p>Welcome to the client portal.<br>Sign in to access your dashboard and manage your account.</p>
+        </div>
 
-        {% for message in messages %}
-            <div class="message">{{ message }}</div>
-        {% endfor %}
-    </form>
+        <!-- Right Login Section -->
+        <div class="form-area">
+            <h2>Login</h2>
+            <form method="POST">
+                {% csrf_token %}
+                <label for="username">Username:</label>
+                <input type="text" name="username" required>
+
+                <label for="password">Password:</label>
+                <input type="password" name="password" required>
+
+                <button type="submit" class="btn-primary">Login</button>
+
+                {% for message in messages %}
+                    <div class="message">{{ message }}</div>
+                {% endfor %}
+            </form>
+        </div>
+    </div>
 </body>
 </html>
